@@ -258,6 +258,7 @@ install_skills() {
     log_step "Installing skills via skills CLI"
 
     local agents_csv="$AGENTS"
+    local any_failed=false
 
     # Add --update if requested
     if [[ "$UPDATE_SKILLS" == true ]]; then
@@ -280,9 +281,15 @@ install_skills() {
         log_info "Installing from $repo (skills: $skills) for agents: $agents_csv"
         run npx -y skills@latest add "$repo" "${skills_args[@]}" </dev/null || {
             log_warn "Failed to install from $repo (continuing)"
+            any_failed=true
             continue
         }
     done
+
+    if [[ "$any_failed" == true ]]; then
+        log_error "One or more skill sources failed to install"
+        return 1
+    fi
 
     log_info "Skills installation complete"
 }
