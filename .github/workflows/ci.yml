@@ -7,18 +7,15 @@ on:
     branches: [main]
 
 jobs:
-  lint-and-test:
+  lint-and-smoke:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install shellcheck
-        run: |
-          npx -y shellcheck@latest --version
-
       - name: Run shellcheck
         run: |
+          npx -y shellcheck@latest --version
           npx -y shellcheck@latest bootstrap.sh
 
       - name: Run bash -n

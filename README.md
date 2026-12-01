@@ -47,6 +47,8 @@ curl -fsSL ... | bash -s -- --store-url https://github.com/your-org/your-store
 ```
 Or via env: `AGENTS_STORE_URL=git@github.com:you/store.git curl ... | bash`
 
+> The default `--store-url` points at the author's **private** store. Fork this repo or pass `--store-url`/`AGENTS_STORE_URL` to use your own; strangers get an auth failure, not access.
+
 ### Different store directory
 ```bash
 curl -fsSL ... | bash -s -- --store-dir ~/my-agents

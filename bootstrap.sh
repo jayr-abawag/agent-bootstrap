@@ -5,6 +5,7 @@ set -Eeuo pipefail
 
 # Defaults
 STORE_URL="${AGENTS_STORE_URL:-https://github.com/jayr-abawag/agents-store}"
+SKILLS_CLI_VERSION="${SKILLS_CLI_VERSION:-1.9.1}"
 STORE_DIR="${HOME}/.agents"
 AGENTS="amp,claude-code,cline,codex,cursor,droid,fx,gemini-cli,github-copilot,kilo,kimi-code-cli,opencode,pi,warp,zed"
 SOURCES=(
@@ -271,7 +272,7 @@ install_skills() {
     # Add --update if requested
     if [[ "$UPDATE_SKILLS" == true ]]; then
         log_info "Updating existing skills first"
-        run npx -y skills@latest update -g -y </dev/null
+        run npx -y "skills@${SKILLS_CLI_VERSION}" update -g -y </dev/null
     fi
 
     # Install from each source
@@ -287,7 +288,7 @@ install_skills() {
         fi
 
         log_info "Installing from $repo (skills: $skills) for agents: $agents_csv"
-        run npx -y skills@latest add "$repo" "${skills_args[@]}" </dev/null || {
+        run npx -y "skills@${SKILLS_CLI_VERSION}" add "$repo" "${skills_args[@]}" </dev/null || {
             log_warn "Failed to install from $repo (continuing)"
             any_failed=true
             continue
