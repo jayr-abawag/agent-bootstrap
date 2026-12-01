@@ -23,12 +23,11 @@ Optional but recommended:
 | Location | Contents |
 |----------|----------|
 | `~/.agents/` | Your private agents store (cloned from `github.com/jayr-abawag/agents-store`) |
-| `~/.agents/skills/` | Third-party skills (global, managed by `skills` CLI) |
-| `~/.claude/skills/*` | Symlinks to skills for Claude Code (`claude-code` agent id) |
-| `~/.config/opencode/skills/*` | Symlinks for opencode (via store's `setup.sh`) |
-| `~/.agents/.skill-lock.json` | Skills CLI lockfile (version 3) |
+| `~/.agents/skills/*` | The store's own skills, linked into opencode by its `setup.sh` |
+| `~/.agents/.skill-lock.json` | Skills CLI global lockfile (version 3; records every CLI-installed skill) |
+| `~/.claude/skills/*`, other agents | CLI-placed skills for each `-a` agent (v1.9.1 places copies for `claude-code`; other agents may be linked) |
 
-Default agents: `claude-code` (only). Override with `--agents`.
+Default agents: `amp,claude-code,cline,codex,cursor,droid,fx,gemini-cli,github-copilot,kilo,kimi-code-cli,opencode,pi,warp,zed` — override with `--agents` or `SKILLS_AGENTS`.
 
 Default skills sources:
 - `mattpocock/skills` — all 40 skills (`*`)
@@ -96,7 +95,7 @@ Format: `"owner/repo:skill-or-*"`. Colon separates repo from skill selector.
 
 The script is idempotent. Re-run anytime:
 - Store: `git pull --ff-only` (no-op if clean)
-- Skills: already-installed skills are skipped; lockfile updated
+- Skills: re-running refreshes them in place (re-install/overwrite, exit 0); the lockfile is updated
 - `setup.sh`: safe to re-run (compares resolved symlink targets)
 
 ## Troubleshooting
