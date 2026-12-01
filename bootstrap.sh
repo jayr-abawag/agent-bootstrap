@@ -258,6 +258,14 @@ install_skills() {
     log_step "Installing skills via skills CLI"
 
     local agents_csv="$AGENTS"
+    local agent
+    # The CLI rejects a comma-separated -a value; each id needs its own -a.
+    local agent_args=()
+    IFS=',' read -ra agent_list <<< "$agents_csv"
+    for agent in "${agent_list[@]}"; do
+        agent="${agent// /}"
+        [ -n "$agent" ] && agent_args+=("-a" "$agent")
+    done
     local any_failed=false
 
     # Add --update if requested
@@ -270,7 +278,7 @@ install_skills() {
     for source in "${SOURCES[@]}"; do
         local repo="${source%%:*}"
         local skills="${source##*:}"
-        local skills_args=("-g" "-y" "-a" "$agents_csv")
+        local skills_args=("-g" "-y" "${agent_args[@]}")
         
         if [[ "$skills" == "*" ]]; then
             skills_args+=("-s" "*")
