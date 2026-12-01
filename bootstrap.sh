@@ -6,7 +6,7 @@ set -Eeuo pipefail
 # Defaults
 STORE_URL="${AGENTS_STORE_URL:-https://github.com/jayr-abawag/agents-store}"
 STORE_DIR="${HOME}/.agents"
-AGENTS="claude-code"
+AGENTS="amp,claude-code,cline,codex,cursor,droid,fx,gemini-cli,github-copilot,kilo,kimi-code-cli,opencode,pi,warp,zed"
 SOURCES=(
     "mattpocock/skills:*"
     "vercel-labs/skills:find-skills"
