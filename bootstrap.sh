@@ -28,7 +28,7 @@ Usage:
 Options:
   -h, --help              Show this help and exit
   --dry-run               Print actions without executing
-  --agents LIST           Comma-separated agent ids (default: claude-code)
+  --agents LIST           Comma-separated agent ids (default: all 15 major CLIs; see SKILLS_AGENTS)
   --store-url URL         Git URL of agents store (default: https://github.com/jayr-abawag/agents-store)
   --store-dir DIR         Local directory for agents store (default: ~/.agents)
   --skip-store            Skip cloning/pulling the agents store
